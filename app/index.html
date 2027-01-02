@@ -4,11 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>삼구왕 - 3쿠션 당구 길잡이</title>
-  <meta name="description" content="공 3개를 놓으면 득점할 수 있는 경로와 치는 방법을 알려 드립니다.">
   <!-- 카카오톡 같은 앱에 링크를 보냈을 때 보이는 카드 -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="삼구왕 - 3쿠션 당구 길잡이">
-  <meta property="og:description" content="공 3개를 놓으면 득점할 수 있는 경로와 치는 방법을 알려 드립니다.">
   <meta property="og:url" content="https://helloseungholee.github.io/samguwang-legal/app/">
   <meta property="og:image" content="https://helloseungholee.github.io/samguwang-legal/app/icon.png">
   <link rel="icon" href="icon.png">
@@ -18,7 +16,7 @@
       line-height: 1.6; word-break: keep-all; text-align: center; }
     main { width: min(320px, 100vw - 40px); padding: 32px 0; }
     img { width: 96px; height: 96px; border-radius: 20px; }
-    h1 { font-size: 1.5rem; margin: 16px 0 4px; }
+    h1 { font-size: 1.5rem; margin: 16px 0 24px; }
     p { margin: 0 0 24px; color: #a3acb3; }
     a, span.store { display: block; margin-top: 12px; padding: 14px; border: 1px solid #353b41; border-radius: 4px;
       background: linear-gradient(#343a40, #22262a); color: #f2f4f5; font-weight: 700; text-decoration: none; }
@@ -30,7 +28,6 @@
 <main>
   <img src="icon.png" alt="">
   <h1 id="name">Samguwang</h1>
-  <p id="about"></p>
   <div id="stores"></div>
 </main>
 <script>
@@ -42,22 +39,22 @@
     ios: { name: "App Store", url: "https://apps.apple.com/app/id6855339672", open: false },
   };
 
-  // [소개, 스토어에서 받기, 곧 출시]. {} 자리에 스토어 이름이 들어갑니다.
+  // [스토어에서 받기, 곧 출시]. {} 자리에 스토어 이름이 들어갑니다.
   const texts = {
-    ko: ["공 3개를 놓으면 득점할 수 있는 경로와 치는 방법을 알려 드립니다.", "{}에서 받기", "{} 곧 출시"],
-    en: ["Place the 3 balls and see the shots that score, and how to play them.", "Get it on {}", "Coming soon to {}"],
-    ja: ["3つの球を置くと、得点できるコースと撞き方がわかります。", "{}で入手", "{}で近日公開"],
-    vi: ["Đặt 3 viên bi để xem đường đánh ghi điểm và cách đánh.", "Tải trên {}", "Sắp có trên {}"],
-    tr: ["3 topu yerleştir, sayı getiren yolları ve nasıl vurulacağını gör.", "{} üzerinden indir", "Yakında {} üzerinde"],
-    es: ["Coloca las 3 bolas y descubre las jugadas que puntúan y cómo hacerlas.", "Descargar en {}", "Muy pronto en {}"],
-    fr: ["Placez les 3 billes et découvrez les coups gagnants et comment les jouer.", "Télécharger sur {}", "Bientôt sur {}"],
-    de: ["Lege die 3 Bälle und sieh, welche Stöße punkten und wie du sie spielst.", "Laden bei {}", "Bald bei {}"],
-    nl: ["Leg de 3 ballen neer en zie welke stoten scoren en hoe je ze speelt.", "Download via {}", "Binnenkort via {}"],
-    pt: ["Posicione as 3 bolas e veja as jogadas que pontuam e como fazê-las.", "Baixar na {}", "Em breve na {}"],
+    ko: ["{}에서 받기", "{} 곧 출시"],
+    en: ["Get it on {}", "Coming soon to {}"],
+    ja: ["{}で入手", "{}で近日公開"],
+    vi: ["Tải trên {}", "Sắp có trên {}"],
+    tr: ["{} üzerinden indir", "Yakında {} üzerinde"],
+    es: ["Descargar en {}", "Muy pronto en {}"],
+    fr: ["Télécharger sur {}", "Bientôt sur {}"],
+    de: ["Laden bei {}", "Bald bei {}"],
+    nl: ["Download via {}", "Binnenkort via {}"],
+    pt: ["Baixar na {}", "Em breve na {}"],
   };
 
   const language = (navigator.languages || [navigator.language]).map((tag) => tag.slice(0, 2)).find((tag) => texts[tag]) || "en";
-  const [about, get, soon] = texts[language];
+  const [get, soon] = texts[language];
   // 요즘 iPad 는 자기를 Mac 이라고 알려서, 손가락으로 누르는 화면인지로 구분
   const agent = navigator.userAgent;
   const device = /android/i.test(agent) ? "android"
@@ -66,7 +63,6 @@
 
   document.documentElement.lang = language;
   if (language === "ko") document.getElementById("name").textContent = "삼구왕";
-  document.getElementById("about").textContent = about;
   for (const key of device === "ios" ? ["ios", "android"] : ["android", "ios"]) {
     const store = stores[key];
     const row = document.createElement(store.open ? "a" : "span");
