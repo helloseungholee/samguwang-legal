@@ -31,7 +31,7 @@
   <div id="stores"></div>
 </main>
 <script>
-  // 앱의 QR 코드와 공유 링크가 여는 페이지. 휴대폰에 맞는 스토어로 보냅니다.
+  // 앱의 QR 코드와 공유 링크가 여는 페이지. 홈페이지의 삼구왕 페이지로 보내고, 홈페이지가 멈춰 있으면 여기서 스토어를 보여 줍니다.
   // 이 페이지의 주소는 앱에 들어 있으므로 옮기지 마세요. 스토어 주소는 여기서 고치면 앱을 새로 내지 않아도 됩니다.
   // open: 스토어에 정식으로 공개됐는지. 공개되면 true 로 바꿉니다. false 면 스토어로 보내지 않고 "곧 출시"로 보여 줍니다.
   const stores = {
@@ -72,8 +72,22 @@
     document.getElementById("stores").append(row);
   }
 
-  // 휴대폰이면 바로 스토어로. 뒤로 가기를 눌렀을 때 이 페이지에 다시 걸리지 않게 replace 를 씀
-  if (device && stores[device].open) location.replace(stores[device].url);
+  // 홈페이지의 삼구왕 페이지로 보냅니다. 홈페이지가 멈춰 있으면 거기 작은 그림도 열리지 않으므로, 그것으로 먼저 확인합니다.
+  // 열리지 않거나 3초 안에 답이 없으면 여기 남고, 스토어에 공개된 뒤라면 휴대폰에 맞는 스토어로 보냅니다.
+  // 뒤로 가기를 눌렀을 때 이 페이지에 다시 걸리지 않게 replace 를 씀
+  const home = "https://goatnorth.com/";
+  let decided = false;
+  const go = (homeWorks) => {
+    if (decided) return;
+    decided = true;
+    if (homeWorks) location.replace(home + "#s-samguwang");
+    else if (device && stores[device].open) location.replace(stores[device].url);
+  };
+  const probe = new Image();
+  probe.onload = () => go(true);
+  probe.onerror = () => go(false);
+  probe.src = home + "favicon.svg?" + Date.now();
+  setTimeout(() => go(false), 3000);
 </script>
 <noscript>
   <p><a href="https://play.google.com/store/apps/details?id=com.samguwang.app">Google Play</a>
